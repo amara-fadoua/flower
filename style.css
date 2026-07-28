@@ -1,0 +1,167 @@
+/* ===== إلى زهرة — بطاقة تعافي ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@300;400;600;700&display=swap');
+
+:root {
+    --blush: #ffe4e9;
+    --cream: #fff8f2;
+    --rose: #d46a8b;
+    --deep-rose: #a94569;
+    --gold: #e3a94c;
+    --lavender: #e9d8f5;
+    --ink: #5a3a4a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(160deg, var(--cream) 0%, var(--blush) 55%, var(--lavender) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: "🌸";
+    position: fixed;
+    font-size: 48px;
+    opacity: 0.25;
+    animation: float 9s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+body::before { top: 8%; left: 6%; animation-delay: 0s; }
+body::after { bottom: 10%; right: 8%; animation-delay: 3s; font-size: 60px; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-22px) rotate(8deg); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 28px;
+    padding: 48px 32px 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(169, 69, 105, 0.18);
+    animation: appear 0.9s ease-out;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.butterfly {
+    width: 64px;
+    height: auto;
+    border-radius: 50%;
+    display: inline-block;
+    margin-bottom: 8px;
+    animation: flutter 4s ease-in-out infinite;
+}
+
+@keyframes flutter {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+h1 {
+    font-family: 'Lalezar', 'Cairo', sans-serif;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    color: var(--deep-rose);
+    margin: 12px 0 20px;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.5px;
+}
+
+.flower {
+    width: 120px;
+    height: auto;
+    border-radius: 16px;
+    margin: 4px auto 24px;
+    display: block;
+    box-shadow: 0 10px 24px rgba(212, 106, 139, 0.25);
+}
+
+#message {
+    font-size: 1.15rem;
+    line-height: 2.1;
+    color: var(--ink);
+    margin-bottom: 32px;
+    font-weight: 400;
+}
+
+button {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    border: none;
+    padding: 14px 32px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(169, 69, 105, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 30px rgba(169, 69, 105, 0.45);
+}
+
+button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+#surprise {
+    margin-top: 24px;
+    font-size: 1.1rem;
+    color: var(--deep-rose);
+    font-weight: 600;
+    min-height: 1.5em;
+}
+
+#surprise.show {
+    animation: pop 0.5s ease-out;
+}
+
+@keyframes pop {
+    0% { opacity: 0; transform: scale(0.8); }
+    60% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .container { padding: 36px 20px 32px; }
+    .flower { width: 96px; }
+}
